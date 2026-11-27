@@ -1,0 +1,337 @@
+# Project: Urban Air Quality Assistant – GenAI Powered
+
+Act as a senior full-stack developer, UI/UX designer, AI engineer, and software architect.
+
+Build a complete, production-quality web application called **AirAware – Your Personal Air Quality Assistant**.
+
+## 1. Problem Statement
+
+Create a GenAI-powered assistant that helps families and communities navigate severe winter smog and urban air pollution.
+
+The application should provide personalized recommendations for:
+- Low-emission daily routines.
+- Indoor air quality improvements.
+- Health-conscious outdoor activity planning.
+- Sustainable transportation alternatives.
+- Pollution reduction activities.
+- Understanding the environmental impact of individual choices.
+
+The application must solve real-world problems rather than simply displaying AQI information.
+
+## 2. Technology Stack
+
+Frontend:
+- React.js with Vite.
+- JavaScript (ES6+).
+- CSS3 with responsive design.
+- React Router.
+- Context API or another lightweight state management solution.
+
+Backend:
+- Node.js.
+- Express.js.
+- REST APIs.
+
+Database:
+- MongoDB.
+- Mongoose.
+
+AI:
+- Integrate an LLM API for personalized recommendations.
+- Keep AI prompts and AI service logic separate from route handlers.
+- Use structured JSON responses from the AI.
+- Never expose API keys in frontend code.
+
+External data:
+- Integrate a reliable air quality data provider for AQI, PM2.5, PM10 and available pollutant information.
+- Integrate weather information when useful.
+- Allow manual city selection if location access is unavailable.
+- Never generate fake live AQI readings.
+
+## 3. Core Features
+
+### A. Air Quality Dashboard
+Create a modern dashboard showing:
+- Selected city and location.
+- Current AQI.
+- AQI category and explanation.
+- PM2.5 and PM10.
+- Available pollutant details.
+- Last updated time.
+- Weather information.
+- Practical precautions based on pollution levels.
+
+Clearly identify live data, cached data and unavailable data.
+
+### B. Personalized Family Profile
+Allow users to enter:
+- City.
+- Family size.
+- Number of children.
+- Daily work or school schedule.
+- Transportation preferences.
+- Outdoor activity habits.
+- Indoor equipment (air purifier, ventilation, etc.).
+- Optional accessibility and language preferences.
+
+Use this information to personalize recommendations. Collect only necessary data and make sensitive information optional.
+
+### C. GenAI Air Quality Assistant
+Create a conversational AI assistant where users can ask questions such as:
+- Is it safe to go for a morning walk today?
+- What should my children do during severe smog?
+- How can I improve indoor air quality without spending much money?
+- What is the best time to travel?
+- How can my family reduce its pollution footprint?
+
+AI responses must consider:
+1. Current AQI and pollutant readings.
+2. User location.
+3. Family profile.
+4. Weather conditions, when relevant.
+5. Official health and air quality guidance.
+
+AI should explain:
+- What action is recommended.
+- Why it is recommended.
+- How to implement it.
+- Expected benefit.
+- Any limitations or precautions.
+
+Never allow AI to invent real-time AQI readings, health facts, or pollution reduction statistics. If reliable data is unavailable, clearly say so.
+
+### D. Smart Daily Routine Planner
+Generate personalized daily routines:
+- Morning.
+- Afternoon.
+- Evening.
+- Night.
+
+Include:
+- Recommended indoor/outdoor activities.
+- Safer exercise alternatives.
+- Transportation suggestions.
+- Ventilation guidance.
+- Pollution exposure reduction tips.
+
+Allow users to regenerate and customize their routines.
+
+### E. Indoor Air Quality Guide
+Provide practical recommendations:
+- HEPA air purifier guidance.
+- Proper ventilation based on outdoor AQI.
+- Indoor dust reduction.
+- Avoiding smoking and combustion indoors.
+- Kitchen exhaust practices.
+- Affordable solutions for budget-conscious families.
+
+Do not make unsupported claims that indoor plants can meaningfully purify a room.
+
+### F. Sustainable Alternatives
+Suggest practical alternatives:
+- Private vehicle → Public transport or carpooling.
+- Unnecessary short vehicle trips → Walking or cycling when air quality permits.
+- Individual deliveries → Combined deliveries.
+- High-emission habits → Lower-emission alternatives.
+
+Explain the environmental benefits of each action.
+
+### G. Environmental Impact Tracker
+Build a dashboard tracking:
+- Sustainable activities completed.
+- Vehicle trips avoided.
+- Estimated emissions avoided.
+- Weekly and monthly progress.
+- Individual and community contributions.
+
+Use transparent calculation formulas and reliable emission factors. Label estimates clearly. Never claim that an individual action directly reduced the city's AQI.
+
+### H. Community Mode
+Allow users to:
+- Join community challenges.
+- Participate in sustainable activity campaigns.
+- Track collective progress.
+- Share pollution-reduction ideas.
+- View community achievements.
+
+## 4. UI/UX Requirements
+
+Create a premium, modern, professional environmental technology dashboard.
+
+Design direction:
+- Clean white/light background.
+- Deep navy and teal/green accents.
+- Soft neutral backgrounds.
+- Clear typography.
+- Subtle shadows and rounded cards.
+- Professional charts and data visualization.
+- Consistent spacing.
+- Attractive icons.
+- Smooth but lightweight transitions.
+
+Avoid:
+- Excessive gradients.
+- Too many colors.
+- Unnecessary animations.
+- Generic AI-generated dashboard appearance.
+- Overcrowded screens.
+- Unnecessary decorative elements.
+
+The application must be responsive on desktop, tablet and mobile.
+
+Create these pages:
+1. Landing Page.
+2. Dashboard.
+3. Air Quality Details.
+4. AI Assistant.
+5. Daily Routine Planner.
+6. Indoor Air Quality Guide.
+7. Sustainable Alternatives.
+8. Environmental Impact Tracker.
+9. Community Challenges.
+10. User Profile and Settings.
+
+Include meaningful loading states, empty states, error states and success messages.
+
+## 5. Code Quality – HIGH PRIORITY
+
+Follow professional software development practices:
+- Modular folder structure.
+- Reusable components.
+- Separation of concerns.
+- Meaningful naming conventions.
+- Small, maintainable functions.
+- Avoid duplicate code.
+- Centralized error handling.
+- Input validation.
+- Consistent API response structures.
+- Proper environment configuration.
+- Comments only where necessary.
+
+Do not put the entire application in one file.
+
+Keep frontend, backend, database, external API integrations and AI logic separated.
+
+## 6. Security – MEDIUM PRIORITY
+
+Implement:
+- Environment variables for secrets.
+- Backend-only AI API calls.
+- Input validation and sanitization.
+- Rate limiting.
+- Secure authentication if accounts are implemented.
+- Password hashing.
+- Proper authorization.
+- CORS configuration.
+- Safe error messages.
+- Protection against prompt injection and untrusted external content.
+
+Never expose passwords, tokens, API keys or private user data in logs or frontend responses.
+
+Do not store unnecessary personal information.
+
+## 7. Efficiency – MEDIUM PRIORITY
+
+Optimize:
+- AQI API calls using appropriate caching.
+- AI API requests.
+- Database queries.
+- React rendering.
+- Component loading.
+- Network requests.
+
+Avoid calling AI repeatedly when a cached recommendation can be safely reused.
+
+Set sensible API timeouts and handle unavailable external services.
+
+## 8. Testing and Maintainability – LOW PRIORITY
+
+Create tests for:
+- AQI category mapping.
+- Recommendation logic.
+- Input validation.
+- Backend API endpoints.
+- AI response parsing.
+- Missing or invalid external API responses.
+- User authentication, if implemented.
+
+Include a README with installation, environment variables, project structure, API documentation and testing instructions.
+
+## 9. Accessibility – LOW PRIORITY
+
+Ensure:
+- Keyboard navigation.
+- Semantic HTML.
+- Screen-reader-friendly labels.
+- Proper color contrast.
+- Readable font sizes.
+- Responsive layouts.
+- Hindi and English language support.
+- Clear text labels alongside status colors.
+
+Do not communicate AQI severity using colors alone.
+
+## 10. Problem Statement Alignment – HIGH PRIORITY
+
+This is a critical requirement.
+
+Every major feature must contribute to solving the original challenge.
+
+The application must demonstrate:
+- Location-based pollution awareness.
+- Personalized family recommendations.
+- Low-emission daily routines.
+- Indoor air quality improvement.
+- Sustainable alternatives.
+- Direct and explainable impact of user choices.
+- Meaningful GenAI integration.
+
+Do not build features just for visual appeal.
+
+## 11. Important AI Behaviour
+
+The AI must:
+- Use actual available air quality information.
+- Distinguish verified facts from estimates.
+- Avoid medical diagnosis.
+- Give cautious advice during severe pollution.
+- Prioritize official health guidance.
+- Adapt recommendations to the user's lifestyle.
+- Explain why each recommendation matters.
+- Never invent data when an API fails.
+
+## 12. Development Instructions
+
+Work in the following order:
+
+Phase 1: Analyze requirements and design the architecture.
+
+Phase 2: Create the project folder structure and configure dependencies.
+
+Phase 3: Build the responsive frontend and reusable UI components.
+
+Phase 4: Develop backend REST APIs and database models.
+
+Phase 5: Integrate real air quality and weather data.
+
+Phase 6: Integrate the GenAI assistant and personalized recommendation engine.
+
+Phase 7: Implement routine planning, impact tracking and community features.
+
+Phase 8: Add security, testing, error handling and optimization.
+
+Phase 9: Write complete documentation and verify the application.
+
+IMPORTANT:
+- Build functional features, not just static UI screens.
+- Do not use hardcoded dummy data as real-time AQI.
+- If API credentials are unavailable, provide a clearly labeled demo mode with sample data.
+- Do not skip backend integration.
+- Do not leave major buttons non-functional.
+- Do not silently ignore errors.
+- Do not claim a feature is implemented unless it actually works.
+- Make reasonable technical decisions without repeatedly asking for approval.
+- First explain the architecture and implementation plan, then start development.
+- At the end, provide setup instructions and a list of implemented and pending features.
+
+The final result should look like a professional environmental technology product that can be demonstrated to hackathon judges and evaluated against code quality, security, efficiency, testing, accessibility and problem statement alignment.
