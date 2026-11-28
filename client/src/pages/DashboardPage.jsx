@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useAQI } from '../context/AQIContext'
+import { useLanguage } from '../context/LanguageContext'
 import { getAQICategory } from '../utils/aqiUtils'
 import AQIGauge from '../components/dashboard/AQIGauge'
 import PollutantCard from '../components/dashboard/PollutantCard'
@@ -9,10 +10,11 @@ import { MapPin, Thermometer, Wind, Droplets, Eye, RefreshCw, AlertTriangle, Che
 
 export default function DashboardPage() {
   const { aqiData, weatherData, city, loading, error, lastFetched, loadAQI } = useAQI()
+  const { t } = useLanguage()
 
   useEffect(() => {
     if (!aqiData) loadAQI()
-  }, [])
+  }, [aqiData, loadAQI])
 
   const category = aqiData ? getAQICategory(aqiData.aqi) : null
 
@@ -22,7 +24,9 @@ export default function DashboardPage() {
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 'var(--space-4)', marginBottom: 'var(--space-8)' }}>
           <div>
-            <h1 style={{ fontSize: 'var(--text-2xl)', fontWeight: 700, marginBottom: 'var(--space-1)' }}>Air Quality Dashboard</h1>
+            <h1 style={{ fontSize: 'var(--text-2xl)', fontWeight: 700, marginBottom: 'var(--space-1)' }}>
+              {t.dashboard?.title || 'Air Quality Dashboard'}
+            </h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)' }}>
               <MapPin size={14} aria-hidden="true" />
               <span>{city}</span>
@@ -31,10 +35,10 @@ export default function DashboardPage() {
           </div>
           <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 220 }}>
-              <CitySearch placeholder="Change city..." />
+              <CitySearch placeholder={t.dashboard?.searchPlaceholder || 'Change city...'} />
             </div>
             <button onClick={() => loadAQI()} className="btn btn-ghost" disabled={loading} aria-label="Refresh air quality data">
-              <RefreshCw size={15} className={loading ? 'spin' : ''} aria-hidden="true" /> Refresh
+              <RefreshCw size={15} className={loading ? 'spin' : ''} aria-hidden="true" /> {t.dashboard?.refresh || 'Refresh'}
             </button>
           </div>
         </div>
@@ -83,7 +87,7 @@ export default function DashboardPage() {
                 Data: {aqiData.dataSource} · Station: {aqiData.station}
               </div>
               <Link to="/air-quality" className="btn btn-outline" style={{ width: '100%', justifyContent: 'center' }}>
-                View Full Details <ChevronRight size={15} aria-hidden="true" />
+                {t.dashboard?.viewDetails || 'View Full Details'} <ChevronRight size={15} aria-hidden="true" />
               </Link>
             </div>
 
@@ -93,7 +97,7 @@ export default function DashboardPage() {
               {weatherData && (
                 <div className="card">
                   <h3 style={{ fontSize: 'var(--text-base)', fontWeight: 600, marginBottom: 'var(--space-4)' }}>
-                    Weather in {weatherData.city}
+                    {t.dashboard?.weather || 'Weather'} — {weatherData.city}
                     {weatherData.dataSource === 'demo' && <span className="badge badge-yellow" style={{ marginLeft: 8 }}>Demo</span>}
                   </h3>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-3)' }}>
@@ -112,7 +116,7 @@ export default function DashboardPage() {
               {aqiData.precautions?.length > 0 && (
                 <div className="card">
                   <h3 style={{ fontSize: 'var(--text-base)', fontWeight: 600, marginBottom: 'var(--space-3)' }}>
-                    Health Precautions
+                    {t.dashboard?.precautions || 'Health Precautions'}
                   </h3>
                   <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
                     {aqiData.precautions.map((p, i) => (
@@ -127,7 +131,9 @@ export default function DashboardPage() {
 
               {/* Quick links */}
               <div className="card">
-                <h3 style={{ fontSize: 'var(--text-base)', fontWeight: 600, marginBottom: 'var(--space-3)' }}>What would you like to do?</h3>
+                <h3 style={{ fontSize: 'var(--text-base)', fontWeight: 600, marginBottom: 'var(--space-3)' }}>
+                  {t.dashboard?.actionsTitle || 'What would you like to do?'}
+                </h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
                   {[
                     { to: '/assistant', label: '💬 Ask the AI Assistant' },

@@ -1,13 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useAQI } from '../context/AQIContext'
 import { getAQICategory, AQI_CATEGORIES, POLLUTANT_LABELS, POLLUTANT_UNITS } from '../utils/aqiUtils'
-import { RadialBarChart, RadialBar, Tooltip, ResponsiveContainer } from 'recharts'
 import { AlertTriangle, Info } from 'lucide-react'
 
 export default function AirQualityDetailsPage() {
-  const { aqiData, weatherData, city, loading, loadAQI } = useAQI()
+  const { aqiData, city, loading, loadAQI } = useAQI()
 
-  useEffect(() => { if (!aqiData) loadAQI() }, [])
+  useEffect(() => {
+    if (!aqiData) {
+      loadAQI()
+    }
+  }, [aqiData, loadAQI])
 
   const category = aqiData ? getAQICategory(aqiData.aqi) : null
   const pollutants = aqiData?.pollutants || {}

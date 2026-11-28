@@ -1,5 +1,5 @@
 // Pollutant reading card
-import { POLLUTANT_LABELS, POLLUTANT_UNITS, getAQICategory } from '../../utils/aqiUtils'
+import { POLLUTANT_LABELS, POLLUTANT_UNITS } from '../../utils/aqiUtils'
 
 export default function PollutantCard({ pollutants = {} }) {
   const entries = Object.entries(pollutants).filter(([, v]) => v != null)

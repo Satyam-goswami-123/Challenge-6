@@ -38,7 +38,7 @@ export const AuthProvider = ({ children }) => {
         .then(res => dispatch({ type: 'UPDATE_USER', payload: res.data.data.user }))
         .catch(() => dispatch({ type: 'LOGOUT' }));
     }
-  }, []);
+  }, [state.token]);
 
   const logout = () => dispatch({ type: 'LOGOUT' });
   const loginSuccess = (data) => dispatch({ type: 'LOGIN_SUCCESS', payload: data });

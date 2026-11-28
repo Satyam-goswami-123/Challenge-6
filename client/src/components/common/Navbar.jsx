@@ -1,15 +1,12 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import { useAQI } from '../../context/AQIContext'
 import { useLanguage } from '../../context/LanguageContext'
-import CitySearch from './CitySearch'
 import { Wind, Menu, X, User, LogOut, Globe } from 'lucide-react'
 import './Navbar.css'
 
 export default function Navbar() {
   const { user, logout } = useAuth()
-  const { city } = useAQI()
   const { lang, toggleLanguage, t } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
   const navigate = useNavigate()

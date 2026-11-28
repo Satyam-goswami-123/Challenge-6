@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import { getProfile, updateProfile } from '../services/api'
-import { useAuth } from '../context/AuthContext'
 import { User, Save, AlertTriangle } from 'lucide-react'
 
 const TRANSPORT_OPTIONS = [
@@ -15,7 +14,6 @@ const TRANSPORT_OPTIONS = [
 ]
 
 export default function ProfilePage() {
-  const { user } = useAuth()
   const [form, setForm] = useState({
     city: '', familySize: 1, numberOfChildren: 0,
     transportationPreferences: [],

@@ -10,7 +10,6 @@ export default function AQIGauge({ aqi, size = 180 }) {
   const cx = size / 2
   const cy = size / 2 + 10
   const startAngle = -180
-  const endAngle = 0
   const clampedAQI = Math.min(Math.max(aqi || 0, 0), 500)
   const fraction = clampedAQI / 500
   const angle = startAngle + fraction * 180

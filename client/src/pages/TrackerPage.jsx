@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { logActivity, getImpact, getCommunityTotal } from '../services/api'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
 import { Leaf, Plus, AlertTriangle } from 'lucide-react'
@@ -20,23 +20,21 @@ export default function TrackerPage() {
   const [impact, setImpact] = useState(null)
   const [community, setCommunity] = useState(null)
   const [form, setForm] = useState({ activityType: 'car_avoided', distanceKm: '', note: '' })
-  const [loading, setLoading] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
 
-  useEffect(() => { loadData() }, [period])
-
-  const loadData = async () => {
-    setLoading(true)
+  const loadData = useCallback(async () => {
     try {
       const [impactRes, communityRes] = await Promise.all([getImpact(period), getCommunityTotal()])
       setImpact(impactRes.data.data)
       setCommunity(communityRes.data.data)
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to load data.')
-    } finally { setLoading(false) }
-  }
+    }
+  }, [period])
+
+  useEffect(() => { loadData() }, [loadData])
 
   const handleLog = async (e) => {
     e.preventDefault()

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { generateRoutine } from '../services/api'
 import { useAQI } from '../context/AQIContext'
+import { useLanguage } from '../context/LanguageContext'
 import { RefreshCw, Sun, Coffee, Sunset, Moon, AlertTriangle } from 'lucide-react'
 
 const PERIOD_ICONS = { morning: <Sun size={18} />, afternoon: <Coffee size={18} />, evening: <Sunset size={18} />, night: <Moon size={18} /> }
@@ -9,6 +10,7 @@ const TYPE_BADGE = { indoor: 'badge-teal', outdoor: 'badge-green', transport: 'b
 
 export default function PlannerPage() {
   const { aqiData, city } = useAQI()
+  const { t } = useLanguage()
   const [routine, setRoutine] = useState(null)
   const [summary, setSummary] = useState('')
   const [keyAdvice, setKeyAdvice] = useState([])
@@ -36,14 +38,16 @@ export default function PlannerPage() {
       <div className="container">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 'var(--space-4)', marginBottom: 'var(--space-8)' }}>
           <div>
-            <h1 style={{ fontSize: 'var(--text-2xl)', fontWeight: 700 }}>Daily Routine Planner</h1>
+            <h1 style={{ fontSize: 'var(--text-2xl)', fontWeight: 700 }}>
+              {t.planner?.title || 'Daily Routine Planner'}
+            </h1>
             <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)', marginTop: 4 }}>
-              AI-generated daily routine adapted to current AQI ({aqiData?.aqi ?? '—'}) in {city}.
+              {t.planner?.subtitle || 'AI-generated daily routine adapted to current AQI'} ({aqiData?.aqi ?? '—'}) in {city}.
             </p>
           </div>
           <button onClick={handleGenerate} className="btn btn-primary" disabled={loading}>
             <RefreshCw size={15} className={loading ? 'spin' : ''} />
-            {loading ? 'Generating...' : routine ? 'Regenerate Routine' : 'Generate My Routine'}
+            {loading ? 'Generating...' : routine ? (t.planner?.regenerateBtn || 'Regenerate Routine') : (t.planner?.generateBtn || 'Generate My Routine')}
           </button>
         </div>
 

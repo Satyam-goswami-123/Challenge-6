@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
-import { getChallenges, joinChallenge, updateChallengeProgress, shareIdea, getIdeas } from '../services/api'
+import { getChallenges, joinChallenge, shareIdea } from '../services/api'
 import { useAuth } from '../context/AuthContext'
-import { Users, Target, Lightbulb, AlertTriangle } from 'lucide-react'
+import { Users, Lightbulb, AlertTriangle } from 'lucide-react'
 
 export default function CommunityPage() {
   const { user } = useAuth()

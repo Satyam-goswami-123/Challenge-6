@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { getIndoorGuide } from '../services/api'
-import { useAQI } from '../context/AQIContext'
+import { useLanguage } from '../context/LanguageContext'
 import { Home, Wind, AlertTriangle, RefreshCw } from 'lucide-react'
 
 export default function IndoorGuidePage() {
-  const { aqiData, city } = useAQI()
+  const { t } = useLanguage()
   const [guide, setGuide] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -26,13 +26,15 @@ export default function IndoorGuidePage() {
       <div className="container">
         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-4)', marginBottom: 'var(--space-8)' }}>
           <div>
-            <h1 style={{ fontSize: 'var(--text-2xl)', fontWeight: 700 }}>Indoor Air Quality Guide</h1>
+            <h1 style={{ fontSize: 'var(--text-2xl)', fontWeight: 700 }}>
+              {t.indoor?.title || 'Indoor Air Quality Guide'}
+            </h1>
             <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)', marginTop: 4 }}>
-              Personalized recommendations to protect air quality inside your home.
+              {t.indoor?.subtitle || 'Personalized recommendations to protect air quality inside your home.'}
             </p>
           </div>
           <button onClick={fetchGuide} className="btn btn-outline" disabled={loading}>
-            <RefreshCw size={14} className={loading ? 'spin' : ''} /> Refresh
+            <RefreshCw size={14} className={loading ? 'spin' : ''} /> {t.dashboard?.refresh || 'Refresh'}
           </button>
         </div>
 
@@ -62,7 +64,7 @@ export default function IndoorGuidePage() {
 
             {/* Ventilation */}
             {guide.ventilationGuidance && (
-              <Section title="Ventilation Guidance" icon={<Wind size={18} />}>
+              <Section title={t.indoor?.ventilation || 'Ventilation Guidance'} icon={<Wind size={18} />}>
                 <p style={{ fontSize: 'var(--text-sm)', marginBottom: 'var(--space-3)' }}>{guide.ventilationGuidance.advice}</p>
                 <div style={{
                   display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 14px',
@@ -82,7 +84,7 @@ export default function IndoorGuidePage() {
 
             {/* Air purifier */}
             {guide.purifierGuidance && (
-              <Section title="Air Purifier Guidance">
+              <Section title={t.indoor?.purifier || 'Air Purifier Guidance'}>
                 <p style={{ fontSize: 'var(--text-sm)', marginBottom: 'var(--space-2)' }}>
                   <strong>Type: </strong>{guide.purifierGuidance.type}
                 </p>
@@ -101,22 +103,22 @@ export default function IndoorGuidePage() {
 
             <div className="grid-2">
               {guide.dustReduction?.length > 0 && (
-                <Section title="Dust Reduction">
+                <Section title={t.indoor?.dust || 'Dust Reduction'}>
                   <TipList tips={guide.dustReduction} />
                 </Section>
               )}
               {guide.kitchenPractices?.length > 0 && (
-                <Section title="Kitchen Practices">
+                <Section title={t.indoor?.kitchen || 'Kitchen Practices'}>
                   <TipList tips={guide.kitchenPractices} />
                 </Section>
               )}
               {guide.combustionAvoidance?.length > 0 && (
-                <Section title="Avoid Indoor Combustion">
+                <Section title={t.indoor?.combustion || 'Avoid Indoor Combustion'}>
                   <TipList tips={guide.combustionAvoidance} />
                 </Section>
               )}
               {guide.budgetFriendlyTips?.length > 0 && (
-                <Section title="💰 Budget-Friendly Tips">
+                <Section title={`💰 ${t.indoor?.budget || 'Budget-Friendly Tips'}`}>
                   <TipList tips={guide.budgetFriendlyTips} />
                 </Section>
               )}

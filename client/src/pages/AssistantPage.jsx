@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useAQI } from '../context/AQIContext'
 import { useAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 import { chatWithAI } from '../services/api'
 import { Send, AlertTriangle, Bot, User } from 'lucide-react'
 
@@ -15,6 +16,7 @@ const SUGGESTED_QUESTIONS = [
 export default function AssistantPage() {
   const { aqiData, city } = useAQI()
   const { user } = useAuth()
+  const { t } = useLanguage()
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
@@ -62,10 +64,10 @@ export default function AssistantPage() {
     <main className="page-content">
       <div className="container" style={{ maxWidth: 800 }}>
         <h1 style={{ fontSize: 'var(--text-2xl)', fontWeight: 700, marginBottom: 'var(--space-2)' }}>
-          AI Air Quality Assistant
+          {t.assistant?.title || 'AI Air Quality Assistant'}
         </h1>
         <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)', marginBottom: 'var(--space-6)' }}>
-          Ask me anything about air quality, your health, or what your family should do today.
+          {t.assistant?.subtitle || 'Ask me anything about air quality, your health, or what your family should do today.'}
           {aqiData && <> Current AQI: <strong style={{ color: 'var(--color-teal)' }}>{aqiData.aqi}</strong> in {city}.</>}
         </p>
 
@@ -146,7 +148,7 @@ export default function AssistantPage() {
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && !e.shiftKey && sendMessage()}
-              placeholder="Ask about air quality, health, routines..."
+              placeholder={t.assistant?.inputPlaceholder || 'Ask about air quality, health, routines...'}
               aria-label="Message to AI assistant"
               maxLength={1000}
               style={{
@@ -168,7 +170,9 @@ export default function AssistantPage() {
 
         {/* Suggested questions */}
         <div style={{ marginTop: 'var(--space-5)' }}>
-          <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', marginBottom: 'var(--space-3)' }}>Try asking:</p>
+          <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', marginBottom: 'var(--space-3)' }}>
+            {t.assistant?.suggestedTitle || 'Try asking:'}
+          </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
             {SUGGESTED_QUESTIONS.map((q, i) => (
               <button key={i} onClick={() => sendMessage(q)}
@@ -189,7 +193,7 @@ export default function AssistantPage() {
         </div>
 
         <p style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', marginTop: 'var(--space-5)', textAlign: 'center' }}>
-          Not medical advice. Always follow official health guidelines and consult a doctor for health concerns.
+          {t.assistant?.disclaimer || 'Not medical advice. Always follow official health guidelines and consult a doctor for health concerns.'}
         </p>
       </div>
     </main>
