@@ -26,7 +26,7 @@ export default function DashboardPage() {
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)' }}>
               <MapPin size={14} aria-hidden="true" />
               <span>{city}</span>
-              {lastFetched && <span style={{ color: 'var(--color-text-muted)' }}>· Updated {lastFetched.toLocaleTimeString()}</span>}
+              {lastFetched && <span style={{ color: 'var(--color-text-muted)' }} aria-live="polite">· Updated {lastFetched.toLocaleTimeString()}</span>}
             </div>
           </div>
           <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center', flexWrap: 'wrap' }}>

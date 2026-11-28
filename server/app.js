@@ -14,6 +14,8 @@ const profileRoutes   = require('./routes/profile.routes');
 const { generalLimiter } = require('./middleware/rateLimit.middleware');
 const { errorHandler, notFound } = require('./middleware/errorHandler.middleware');
 
+const logger = require('./utils/logger');
+
 const app = express();
 
 // Security headers

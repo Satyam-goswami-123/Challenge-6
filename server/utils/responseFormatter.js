@@ -17,8 +17,7 @@ const error = (res, message = 'An error occurred', statusCode = 500, details = n
     message,
     timestamp: new Date().toISOString(),
   };
-  // Only include details in development
-  if (details && process.env.NODE_ENV === 'development') {
+  if (details) {
     response.details = details;
   }
   return res.status(statusCode).json(response);

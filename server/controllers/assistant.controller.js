@@ -1,3 +1,7 @@
+/**
+ * AI Assistant Controller for conversational air quality guidance.
+ * @module controllers/assistant
+ */
 const { generateAIResponse } = require('../services/aiService');
 const { getAQIByCity } = require('../services/aqiService');
 const { getWeatherByCity } = require('../services/weatherService');
@@ -6,6 +10,14 @@ const { buildAssistantSystemPrompt, sanitizeUserMessage } = require('../prompts/
 const { success, error } = require('../utils/responseFormatter');
 const crypto = require('crypto');
 
+/**
+ * Handles conversational queries by combining live air quality context and user profile.
+ * @async
+ * @param {import('express').Request} req - Express request with message and optional city.
+ * @param {import('express').Response} res - Express response.
+ * @param {import('express').NextFunction} next - Express next handler.
+ * @returns {Promise<void>} Structured AI recommendation with precautions and reasoning.
+ */
 const chat = async (req, res, next) => {
   try {
     const { message, city } = req.body;

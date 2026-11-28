@@ -1,11 +1,12 @@
 const { error } = require('../utils/responseFormatter');
+const logger = require('../utils/logger');
 
 /**
  * Centralized error handler — always last middleware in app.js.
  * Never exposes stack traces or sensitive info to clients.
  */
 const errorHandler = (err, req, res, next) => {
-  console.error(`[Error] ${req.method} ${req.path}:`, err.message);
+  logger.error(`${req.method} ${req.path}: ${err.message}`);
 
   // Mongoose validation error
   if (err.name === 'ValidationError') {
